@@ -22,7 +22,9 @@ package org.xwiki.contrib.asciidoc.asciidoc10.internal.parser;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -109,6 +111,8 @@ public class AsciiDocStreamParser implements StreamParser, Initializable
                 visitList((org.asciidoctor.ast.List) node, listener);
             } else if (node instanceof Block && node.getContext().equals("paragraph")) {
                 visitParagraph(node, listener);
+            } else if (node instanceof Block && isCodeBlock(node)) {
+                visitCodeBlock(node, listener);
             }
         }
     }
@@ -167,5 +171,36 @@ public class AsciiDocStreamParser implements StreamParser, Initializable
     private HeaderLevel convertHeadingLevel(int level)
     {
         return HeaderLevel.valueOf("LEVEL" + level);
+    }
+
+    private boolean isCodeBlock(StructuralNode node)
+    {
+        String context = node.getContext();
+        return "listing".equals(context) || "literal".equals(context) || "source".equals(context);
+    }
+
+    private void visitCodeBlock(StructuralNode node, Listener listener) throws ParseException
+    {
+        // Get the language and determine the appropriate macro based on context
+        String macroName = "code";
+        Map<String, String> parameters = new HashMap<>();
+        
+        String context = node.getContext();
+        if ("source".equals(context)) {
+            // Source blocks may have a language attribute
+            String language = (String) node.getAttribute("language");
+            if (language != null && !language.isEmpty()) {
+                parameters.put("language", language);
+            }
+        } else if ("literal".equals(context)) {
+            // Literal blocks preserve formatting but may not need syntax highlighting
+            // Keep the same macro but without language
+        } else if ("listing".equals(context)) {
+            // Listing blocks are typically code blocks without specific language
+        }
+        
+        String content = (String) node.getContent();
+        listener.beginMacroBlock(macroName, parameters, content, false);
+        listener.endMacroBlock(macroName, parameters, content, false);
     }
 }

@@ -1,0 +1,17 @@
+.#--------------------------------------------------------------
+.input|asciidoc/1.0
+.#--------------------------------------------------------------
+[source]
+----
+echo "No specific language"
+ls -la
+----
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroBlock [code] [] [echo "No specific language"
+ls -la]
+endMacroBlock [code] [] [echo "No specific language"
+ls -la]
+endDocument

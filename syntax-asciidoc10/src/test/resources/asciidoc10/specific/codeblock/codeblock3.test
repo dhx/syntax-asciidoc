@@ -1,0 +1,16 @@
+.#--------------------------------------------------------------
+.input|asciidoc/1.0
+.#--------------------------------------------------------------
+....
+This is a literal block
+with preserved spacing
+....
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroBlock [code] [] [This is a literal block
+with preserved spacing]
+endMacroBlock [code] [] [This is a literal block
+with preserved spacing]
+endDocument
