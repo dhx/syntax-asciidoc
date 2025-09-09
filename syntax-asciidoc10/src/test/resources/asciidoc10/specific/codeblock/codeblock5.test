@@ -1,0 +1,70 @@
+.#--------------------------------------------------------------
+.input|asciidoc/1.0
+.#--------------------------------------------------------------
+== Code Examples
+
+Simple listing:
+
+----
+echo "hello world"
+----
+
+Source with language:
+
+[source,python]
+----
+print("Hello from Python")
+def hello():
+    return "world"
+----
+
+Literal block:
+
+....
+  Preserves   spacing
+     and formatting
+....
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginSection
+beginHeader [1, _code_examples]
+onWord [Code]
+onSpace
+onWord [Examples]
+endHeader [1, _code_examples]
+endSection
+beginParagraph
+onWord [Simple]
+onSpace
+onWord [listing]
+onSpecialSymbol [:]
+endParagraph
+beginMacroBlock [code] [] [echo "hello world"]
+endMacroBlock [code] [] [echo "hello world"]
+beginParagraph
+onWord [Source]
+onSpace
+onWord [with]
+onSpace
+onWord [language]
+onSpecialSymbol [:]
+endParagraph
+beginMacroBlock [code] [language=python] [print("Hello from Python")
+def hello():
+    return "world"]
+endMacroBlock [code] [language=python] [print("Hello from Python")
+def hello():
+    return "world"]
+beginParagraph
+onWord [Literal]
+onSpace
+onWord [block]
+onSpecialSymbol [:]
+endParagraph
+beginMacroBlock [code] [] [  Preserves   spacing
+     and formatting]
+endMacroBlock [code] [] [  Preserves   spacing
+     and formatting]
+endDocument

@@ -181,19 +181,26 @@ public class AsciiDocStreamParser implements StreamParser, Initializable
 
     private void visitCodeBlock(StructuralNode node, Listener listener) throws ParseException
     {
-        // Get the language if it's a source block
-        String language = null;
-        if ("source".equals(node.getContext())) {
-            language = (String) node.getAttribute("language");
-        }
-        
-        // Begin the macro block for code
+        // Get the language and determine the appropriate macro based on context
+        String macroName = "code";
         Map<String, String> parameters = new HashMap<>();
-        if (language != null && !language.isEmpty()) {
-            parameters.put("language", language);
+        
+        String context = node.getContext();
+        if ("source".equals(context)) {
+            // Source blocks may have a language attribute
+            String language = (String) node.getAttribute("language");
+            if (language != null && !language.isEmpty()) {
+                parameters.put("language", language);
+            }
+        } else if ("literal".equals(context)) {
+            // Literal blocks preserve formatting but may not need syntax highlighting
+            // Keep the same macro but without language
+        } else if ("listing".equals(context)) {
+            // Listing blocks are typically code blocks without specific language
         }
         
-        listener.beginMacroBlock("code", parameters, (String) node.getContent(), false);
-        listener.endMacroBlock("code", parameters, (String) node.getContent(), false);
+        String content = (String) node.getContent();
+        listener.beginMacroBlock(macroName, parameters, content, false);
+        listener.endMacroBlock(macroName, parameters, content, false);
     }
 }
