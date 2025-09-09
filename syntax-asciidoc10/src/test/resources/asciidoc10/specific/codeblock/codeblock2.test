@@ -1,0 +1,26 @@
+.#--------------------------------------------------------------
+.input|asciidoc/1.0
+.#--------------------------------------------------------------
+[source,java]
+----
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+----
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroBlock [code] [language=java] [public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}]
+endMacroBlock [code] [language=java] [public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}]
+endDocument

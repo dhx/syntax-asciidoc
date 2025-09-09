@@ -1,0 +1,13 @@
+.#--------------------------------------------------------------
+.input|asciidoc/1.0
+.#--------------------------------------------------------------
+----
+System.out.println("Hello World");
+----
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroBlock [code] [] [System.out.println("Hello World");]
+endMacroBlock [code] [] [System.out.println("Hello World");]
+endDocument
